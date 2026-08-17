@@ -91,6 +91,19 @@ fi
 # ── create the remote repo if needed ─────────────────────────────────
 if gh repo view "$SLUG" >/dev/null 2>&1; then
   echo "Remote repo $SLUG already exists."
+
+  # An existing repo keeps its current visibility, so --public/--private
+  # would otherwise be silently ignored. Reconcile it explicitly.
+  CURRENT=$(gh repo view "$SLUG" --json visibility -q .visibility 2>/dev/null | tr '[:upper:]' '[:lower:]')
+  if [[ -n "$CURRENT" && "$CURRENT" != "$VISIBILITY" ]]; then
+    say "Changing visibility: $CURRENT -> $VISIBILITY"
+    if [[ "$VISIBILITY" == "public" ]]; then
+      echo "NOTE: git history becomes public too. Make sure no earlier commit"
+      echo "      contains customer names, tickets or credentials."
+    fi
+    run gh repo edit "$SLUG" --visibility "$VISIBILITY" \
+        --accept-visibility-change-consequences
+  fi
 else
   say "Creating $SLUG on GitHub"
   run gh repo create "$SLUG" "--$VISIBILITY" \
@@ -137,7 +150,32 @@ else
     echo "Pushed to $BRANCH."
   else
     sed 's/^/  /' /tmp/ml3ds-push.err >&2
-    if grep -qi 'not found\|denied\|authentication' /tmp/ml3ds-push.err; then
+    if grep -qi 'rejected\|fetch first\|non-fast-forward' /tmp/ml3ds-push.err; then
+      cat >&2 <<EOF
+
+The remote has history your local copy does not.
+
+Do NOT run 'git pull' if you rewrote history deliberately, for example to
+strip customer names from an earlier commit. Pulling merges that commit
+straight back in.
+
+Check what you have locally first:
+
+  git log --oneline
+
+If that is the clean history you want, replace the remote outright:
+
+  # preferred, removes the old objects entirely
+  gh auth refresh -s delete_repo
+  gh repo delete $SLUG --yes
+  gh repo create $SLUG --$VISIBILITY --disable-wiki
+  git push -u origin $BRANCH
+
+  # quicker, but the old commit lingers as an unreachable object
+  git push --force -u origin $BRANCH
+
+EOF
+    elif grep -qi 'not found\|denied\|authentication' /tmp/ml3ds-push.err; then
       cat >&2 <<EOF
 
 The commit is safe locally, only the push failed.

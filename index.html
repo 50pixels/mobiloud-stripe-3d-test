@@ -128,6 +128,7 @@
     </div>
     <div class="note">Tap a card to copy it. Any future expiry, any CVC, any postcode.</div>
     <button id="btnPay" disabled>Pay €15.00</button>
+    <div class="note" id="payHint"></div>
   </div>
 
   <div id="frameWrap" class="card">
@@ -259,8 +260,18 @@ function boot(){
   const pk = qs.get('pk') || store.get('ml3ds_pk') || '';
   const cs = qs.get('cs') || qs.get('client_secret') || store.get('ml3ds_cs') || '';
   $('#pk').value = pk; $('#cs').value = cs;
-  $('#pk').addEventListener('input', e => { store.set('ml3ds_pk', e.target.value); initStripe(); });
-  $('#cs').addEventListener('input', e => store.set('ml3ds_cs', e.target.value));
+
+  // Cover typing, pasting, autofill and drag-drop. Autofill in particular
+  // does not always fire `input`, which is a classic way to end up staring
+  // at a disabled button with filled-in fields.
+  ['input','change','paste','blur'].forEach(evt => {
+    $('#pk').addEventListener(evt, () => setTimeout(() => {
+      store.set('ml3ds_pk', $('#pk').value); initStripe(); }, 0));
+    $('#cs').addEventListener(evt, () => setTimeout(() => {
+      store.set('ml3ds_cs', $('#cs').value); refreshPayButton(); }, 0));
+  });
+  // Last resort for anything that fires no event at all.
+  setInterval(refreshPayButton, 1000);
 
   if(qs.get('api')) $('#btnFetch').style.display = 'block';
 
@@ -293,24 +304,67 @@ function boot(){
   log('Harness ready. Origin ' + location.origin);
 }
 
+let stripeKey = null;   // which key `stripe` was built with
+
+/* Decide the button state from scratch every time, and always say why.
+   Never leave it disabled without an explanation on screen. */
+function refreshPayButton(){
+  const pk  = $('#pk').value.trim();
+  const cs  = $('#cs').value.trim();
+  const btn = $('#btnPay'), hint = $('#payHint');
+
+  let reason = null;
+  if(typeof Stripe === 'undefined')      reason = 'Stripe.js did not load. Check the connection, then reload.';
+  else if(!pk)                           reason = 'Paste your publishable key (pk_test_…) above.';
+  else if(!pk.startsWith('pk_'))         reason = 'That does not look like a publishable key. It must start with pk_test_.';
+  else if(pk.startsWith('sk_'))          reason = 'That is a SECRET key. Use the pk_test_ one, never sk_ in a web page.';
+  else if(!stripe)                       reason = 'Stripe.js not initialised yet. See the event log.';
+  else if(!card)                         reason = 'Card field not mounted. See the event log.';
+  else if(!cs)                           reason = 'Paste a client secret. Run ./create-intent.sh to get one.';
+  else if(!/^pi_.+_secret_.+/.test(cs))  reason = 'That does not look like a client secret. It should look like pi_…_secret_…';
+  else if(stripeKey && stripeKey !== pk) reason = 'The key changed after Stripe loaded. Reload the page.';
+
+  btn.disabled = !!reason;
+  hint.textContent = reason || 'Ready. Use 4000 0000 0000 3220, any future expiry, any CVC.';
+  hint.className = 'note';
+  hint.style.color = reason ? 'var(--warn)' : 'var(--ok)';
+  return !reason;
+}
+
 function initStripe(){
   const pk = $('#pk').value.trim();
   $('#envPill').textContent = pk.startsWith('pk_test_') ? 'TEST MODE'
     : pk.startsWith('pk_live_') ? 'LIVE — CAREFUL' : 'no key';
   $('#envPill').style.color = pk.startsWith('pk_live_') ? 'var(--bad)' : 'var(--dim)';
-  if(!pk.startsWith('pk_')) { $('#btnPay').disabled = true; return; }
-  if(stripe) return;                       // Stripe.js cannot be re-keyed in place
+
+  if(typeof Stripe === 'undefined'){
+    log('Stripe.js is not loaded. js.stripe.com may be blocked.', 'bad');
+    return refreshPayButton();
+  }
+  if(!pk.startsWith('pk_') || pk.length < 20) return refreshPayButton();
+
+  // Stripe.js cannot be re-keyed in place, so only build it once.
+  if(stripe){
+    if(stripeKey !== pk) log('Key changed after init. Reload the page to use it.', 'warn');
+    return refreshPayButton();
+  }
+
   try{
     stripe = Stripe(pk);
+    stripeKey = pk;
     const els = stripe.elements();
     card = els.create('card', { style:{ base:{
       color:'#e8eaed', fontSize:'16px', fontFamily:'monospace',
       '::placeholder':{ color:'#6b7280' } } } });
     card.mount('#card-element');
     card.on('change', e => { if(e.error) log('Card element: ' + e.error.message, 'warn'); });
-    $('#btnPay').disabled = false;
+    card.on('ready', () => { log('Card field ready', 'ok'); refreshPayButton(); });
     log('Stripe.js initialised', 'ok');
-  }catch(e){ log('Stripe init failed: ' + e.message, 'bad'); }
+  }catch(e){
+    stripe = null; stripeKey = null;
+    log('Stripe init failed: ' + e.message, 'bad');
+  }
+  return refreshPayButton();
 }
 
 /* ── optional: fetch an intent from the Worker ───────────────── */
