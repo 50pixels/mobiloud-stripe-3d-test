@@ -5,7 +5,11 @@
 # into the test store page.
 #
 #   export STRIPE_SECRET_KEY=sk_test_xxx
-#   ./create-intent.sh
+#   export STRIPE_PUBLISHABLE_KEY=pk_test_xxx     # needed for --open
+#
+#   ./create-intent.sh              # print the secret, copy it to the clipboard
+#   ./create-intent.sh --open       # ...and open the store with it prefilled
+#   ./create-intent.sh --count 5    # pre-generate a batch of links
 #   ./create-intent.sh --amount 500 --currency gbp
 #
 # Also supports confirming server-side, which is how you exercise the
@@ -20,6 +24,9 @@ CURRENCY=eur
 CONFIRM=0
 RETURN_URL=""
 PM="pm_card_threeDSecure2Required"
+OPEN=0
+COUNT=1
+STORE="${STORE_URL:-https://50pixels.github.io/mobiloud-stripe-3d-test/index.html}"
 
 while [[ $# -gt 0 ]]; do
   case "$1" in
@@ -28,7 +35,10 @@ while [[ $# -gt 0 ]]; do
     --confirm)    CONFIRM=1; shift;;
     --return-url) RETURN_URL="$2"; shift 2;;
     --pm)         PM="$2"; shift 2;;
-    -h|--help)    sed -n '2,20p' "$0"; exit 0;;
+    --open)       OPEN=1; shift;;
+    --count)      COUNT="$2"; shift 2;;
+    --store)      STORE="$2"; shift 2;;
+    -h|--help)    sed -n '2,24p' "$0"; exit 0;;
     *) echo "unknown option: $1" >&2; exit 1;;
   esac
 done
@@ -87,16 +97,74 @@ print(((na.get("redirect_to_url") or {}).get("url")) or "")')
   exit 0
 fi
 
+PK="${STRIPE_PUBLISHABLE_KEY:-}"
+
+emit(){  # $1 = client secret
+  local cs="$1" url=""
+  if [[ -n "$PK" ]]; then
+    url="${STORE}?pk=${PK}&cs=${cs}"
+  fi
+  if [[ -n "$url" ]]; then
+    echo "$url"
+  else
+    echo "$cs"
+  fi
+}
+
+if [[ "$COUNT" -gt 1 ]]; then
+  echo >&2
+  echo "Generating $COUNT intents…" >&2
+  echo >&2
+  emit "$CS"
+  for _ in $(seq 2 "$COUNT"); do
+    R=$(curl -s https://api.stripe.com/v1/payment_intents \
+      -u "${STRIPE_SECRET_KEY}:" -d amount="${AMOUNT}" -d currency="${CURRENCY}" \
+      -d "payment_method_types[]=card" \
+      -d "payment_method_options[card][request_three_d_secure]=challenge")
+    C=$(printf '%s' "$R" | python3 -c 'import json,sys; print(json.load(sys.stdin).get("client_secret",""))')
+    [[ -n "$C" ]] && emit "$C"
+  done
+  echo >&2
+  echo "One line = one attempt. Work down the list." >&2
+  [[ -z "$PK" ]] && echo "Set STRIPE_PUBLISHABLE_KEY to get full URLs instead of bare secrets." >&2
+  exit 0
+fi
+
 echo >&2
 echo "PaymentIntent : $PI" >&2
 echo >&2
-echo "Paste this client secret into the test store:" >&2
-echo "$CS"
-echo >&2
-echo "Test cards:" >&2
-echo "  4000 0000 0000 3220   always challenge, then succeed  (primary)" >&2
-echo "  4000 0084 0000 1629   challenge, then decline" >&2
-echo "  4242 4242 4242 4242   no challenge (control)" >&2
-echo "  Any future expiry, any CVC." >&2
-echo >&2
-echo "One intent = one attempt. Re-run this for each test." >&2
+
+LINK="$(emit "$CS")"
+
+# Copy to the clipboard. The iOS Simulator shares the Mac clipboard, so
+# this is also how you get the value into the app without typing it.
+if command -v pbcopy >/dev/null; then
+  printf '%s' "$LINK" | pbcopy
+  echo "Copied to clipboard." >&2
+fi
+
+if [[ -n "$PK" ]]; then
+  echo "Ready-to-use link (key and secret prefilled):" >&2
+else
+  echo "Client secret (set STRIPE_PUBLISHABLE_KEY to get a prefilled link instead):" >&2
+fi
+echo "$LINK"
+
+if [[ "$OPEN" == "1" ]]; then
+  if [[ -z "$PK" ]]; then
+    echo >&2; echo "--open needs STRIPE_PUBLISHABLE_KEY set." >&2; exit 1
+  fi
+  echo >&2; echo "Opening…" >&2
+  open "$LINK"
+fi
+
+cat >&2 <<'EOF'
+
+Test cards:
+  4000 0000 0000 3220   always challenge, then succeed  (primary)
+  4000 0084 0000 1629   challenge, then decline
+  4242 4242 4242 4242   no challenge (control)
+  Any future expiry, any CVC.
+
+One intent = one attempt. Re-run for each test, or use --count 5.
+EOF
