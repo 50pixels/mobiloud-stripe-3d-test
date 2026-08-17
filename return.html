@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3DS return</title>
+<style>
+  body{margin:0;background:#0f1115;color:#e8eaed;
+    font:15px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+    display:flex;align-items:center;justify-content:center;min-height:100vh;padding:20px}
+  .box{max-width:420px;text-align:center}
+  h1{font-size:17px;margin:0 0 8px}
+  p{color:#9aa3b2;font-size:13px;margin:6px 0}
+  code{font:12px ui-monospace,Menlo,monospace;color:#4f8cff;word-break:break-all}
+  a{display:inline-block;margin-top:16px;padding:12px 20px;background:#4f8cff;
+    color:#fff;text-decoration:none;border-radius:9px;font-weight:600;font-size:14px}
+  .ctx{margin-top:14px;padding:10px;background:#171a21;border:1px solid #2b303b;
+    border-radius:8px;font:11.5px/1.6 ui-monospace,Menlo,monospace;text-align:left;
+    color:#9aa3b2;white-space:pre-wrap;word-break:break-all}
+</style>
+</head>
+<body>
+<div class="box">
+  <h1 id="h">Authentication complete</h1>
+  <p id="p">Handing the result back…</p>
+  <div class="ctx" id="ctx"></div>
+  <a id="link" href="#" style="display:none">Back to the store</a>
+</div>
+
+<script>
+/* ══════════════════════════════════════════════════════════════
+   The return leg. This page is the single most important file
+   in the harness, because this is exactly where the real bug
+   lives: the bank finishes, and the shop never finds out.
+
+   Two situations:
+     1. We are inside the challenge iframe  → postMessage to the parent
+     2. We are the top-level page (redirect) → bounce back with the secret
+   ══════════════════════════════════════════════════════════════ */
+
+const qs      = new URLSearchParams(location.search);
+const framed  = (window.top !== window.self);
+const secret  = qs.get('payment_intent_client_secret') || '';
+const intent  = qs.get('payment_intent') || '';
+
+const ctx = [
+  'framed:        ' + framed,
+  'origin:        ' + location.origin,
+  'payment_intent:' + (intent || '(none)'),
+  'has secret:    ' + (secret ? 'yes' : 'no'),
+  'referrer:      ' + (document.referrer || '(none)')
+];
+
+// Did our cookies survive the round trip through the bank? This is the
+// question. If first-party cookies are gone here but were present on the
+// store page, the return leg dropped the session.
+try{
+  ctx.push('document.cookie: ' + (document.cookie || '(EMPTY — session may be lost)'));
+}catch(e){ ctx.push('document.cookie: blocked — ' + e.name); }
+
+document.getElementById('ctx').textContent = ctx.join('\n');
+try{ console.log('[3DS return]', ctx.join(' | ')); }catch(e){}
+
+if(framed){
+  // ── inside the challenge iframe ──
+  // Send both the plain string Stripe documents and a structured payload,
+  // so this works whichever the parent is listening for.
+  const payload = { source:'ml3ds', type:'3DS-authentication-complete',
+                    payment_intent:intent, client_secret:secret };
+  try{
+    window.top.postMessage('3DS-authentication-complete', '*');
+    window.top.postMessage(payload, '*');
+    document.getElementById('p').textContent =
+      'Result sent to the store page. This frame should now close.';
+  }catch(e){
+    document.getElementById('h').textContent = 'Could not reach the parent page';
+    document.getElementById('p').textContent = e.message;
+  }
+}else{
+  // ── top-level redirect ──
+  const store = location.href.replace(/[^/]*$/,'') + 'index.html'
+    + '?back=1' + (secret ? '&client_secret=' + encodeURIComponent(secret) : '');
+  document.getElementById('p').textContent = 'Returning to the store…';
+  const a = document.getElementById('link');
+  a.href = store; a.style.display = 'inline-block';
+  // Small delay so the context box is readable if you are watching.
+  setTimeout(() => { location.replace(store); }, 1200);
+}
+</script>
+</body>
+</html>

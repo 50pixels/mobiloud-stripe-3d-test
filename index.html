@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MobiLoud 3DS Test Store</title>
+<script src="https://js.stripe.com/v3/"></script>
+<style>
+  :root{
+    --bg:#0f1115; --panel:#171a21; --panel2:#1e222b; --line:#2b303b;
+    --text:#e8eaed; --dim:#9aa3b2; --accent:#4f8cff; --ok:#31c48d;
+    --warn:#f0a63a; --bad:#f26d6d; --mono:ui-monospace,SFMono-Regular,Menlo,monospace;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  body{margin:0;background:var(--bg);color:var(--text);
+    font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+    padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+  .wrap{max-width:640px;margin:0 auto;padding:16px 14px 60px}
+  h1{font-size:19px;margin:0 0 2px}
+  .sub{color:var(--dim);font-size:12px;margin-bottom:16px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:12px;
+    padding:14px;margin-bottom:12px}
+  .card h2{font-size:12px;text-transform:uppercase;letter-spacing:.08em;
+    color:var(--dim);margin:0 0 10px;font-weight:600}
+  label{display:block;font-size:12px;color:var(--dim);margin:10px 0 4px}
+  input[type=text]{width:100%;padding:11px 12px;background:var(--panel2);
+    border:1px solid var(--line);border-radius:8px;color:var(--text);
+    font:13px/1.4 var(--mono)}
+  input[type=text]:focus{outline:none;border-color:var(--accent)}
+  .modes{display:flex;flex-direction:column;gap:8px}
+  .mode{display:flex;gap:10px;align-items:flex-start;padding:11px 12px;
+    background:var(--panel2);border:1px solid var(--line);border-radius:9px;cursor:pointer}
+  .mode.on{border-color:var(--accent);background:#1b2333}
+  .mode input{margin:3px 0 0;accent-color:var(--accent);flex:none}
+  .mode b{display:block;font-size:14px;font-weight:600}
+  .mode span{display:block;font-size:12px;color:var(--dim);margin-top:2px}
+  #card-element{padding:12px;background:var(--panel2);border:1px solid var(--line);
+    border-radius:8px;margin-top:4px}
+  button{width:100%;padding:14px;border:0;border-radius:9px;background:var(--accent);
+    color:#fff;font-size:15px;font-weight:600;cursor:pointer;margin-top:12px}
+  button:disabled{opacity:.45}
+  button.ghost{background:var(--panel2);border:1px solid var(--line);color:var(--text);
+    font-size:13px;padding:10px}
+  .cards{display:grid;grid-template-columns:1fr;gap:6px;margin-top:4px}
+  .tc{display:flex;justify-content:space-between;gap:10px;align-items:center;
+    padding:9px 11px;background:var(--panel2);border:1px solid var(--line);
+    border-radius:8px;font-size:12px;cursor:pointer}
+  .tc code{font:12px var(--mono);color:var(--accent)}
+  .tc em{font-style:normal;color:var(--dim);text-align:right}
+  .rows div{display:flex;justify-content:space-between;gap:12px;padding:6px 0;
+    border-bottom:1px solid var(--line);font-size:13px}
+  .rows div:last-child{border-bottom:0}
+  .rows span:first-child{color:var(--dim);flex:none}
+  .rows span:last-child{font:12px var(--mono);text-align:right;word-break:break-all}
+  .ok{color:var(--ok)} .bad{color:var(--bad)} .warn{color:var(--warn)}
+  #log{font:11.5px/1.6 var(--mono);background:#0a0c10;border:1px solid var(--line);
+    border-radius:8px;padding:10px;max-height:280px;overflow:auto;white-space:pre-wrap;
+    word-break:break-word}
+  #log .t{color:#5d6675}
+  #status{padding:12px;border-radius:9px;background:var(--panel2);
+    border:1px solid var(--line);font-weight:600;text-align:center;margin-bottom:12px}
+  #frameWrap{display:none;margin-top:12px}
+  #frameWrap.on{display:block}
+  #tdsFrame{width:100%;height:420px;border:1px solid var(--line);border-radius:8px;
+    background:#fff;display:block}
+  .note{font-size:11.5px;color:var(--dim);margin-top:8px;line-height:1.5}
+  .pill{display:inline-block;padding:2px 7px;border-radius:99px;font-size:11px;
+    background:var(--panel2);border:1px solid var(--line);color:var(--dim)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <h1>MobiLoud 3DS Test Store</h1>
+  <div class="sub">Stripe test mode. No real money, no real cards.
+    <span class="pill" id="envPill">checking…</span></div>
+
+  <div id="status">Idle</div>
+
+  <!-- ── Environment diagnostics ─────────────────────────────── -->
+  <div class="card">
+    <h2>Environment</h2>
+    <div class="rows" id="diag"></div>
+    <button class="ghost" id="btnProbe">Re-run probes</button>
+    <div class="note">A true third-party cookie test needs a second registrable domain.
+      For the quick version, open
+      <a href="https://google.github.io/webview-ads/test/" style="color:var(--accent)">Google's WebView test page</a>
+      in the app. The Stripe challenge below is the real test in context.</div>
+  </div>
+
+  <!-- ── Setup ───────────────────────────────────────────────── -->
+  <div class="card">
+    <h2>1. Payment intent</h2>
+    <label>Publishable test key (pk_test_…)</label>
+    <input type="text" id="pk" placeholder="pk_test_…" autocapitalize="off" autocorrect="off" spellcheck="false">
+    <label>Client secret (pi_…_secret_…)</label>
+    <input type="text" id="cs" placeholder="pi_…_secret_…" autocapitalize="off" autocorrect="off" spellcheck="false">
+    <div class="note">Create one with <code>create-intent.sh</code>, or point
+      <code>?api=</code> at the Worker to have this page fetch its own.
+      Values are remembered in this browser only.</div>
+    <button class="ghost" id="btnFetch" style="display:none">Fetch a fresh intent</button>
+  </div>
+
+  <!-- ── Mode ────────────────────────────────────────────────── -->
+  <div class="card">
+    <h2>2. Challenge delivery</h2>
+    <div class="modes" id="modes">
+      <label class="mode on"><input type="radio" name="mode" value="iframe" checked>
+        <div><b>Manual iframe</b><span>We build the frame ourselves. Cross-site.
+          This is the arm that fails if third-party cookies are blocked.</span></div></label>
+      <label class="mode"><input type="radio" name="mode" value="redirect">
+        <div><b>Top-level redirect</b><span>Full page navigation. First-party cookie
+          treatment. Should pass even with 3P cookies blocked.</span></div></label>
+      <label class="mode"><input type="radio" name="mode" value="stripe">
+        <div><b>Stripe default</b><span>Let Stripe.js show its own overlay.
+          Baseline for "does the normal integration work at all".</span></div></label>
+    </div>
+  </div>
+
+  <!-- ── Card ────────────────────────────────────────────────── -->
+  <div class="card">
+    <h2>3. Card</h2>
+    <div id="card-element"></div>
+    <div class="cards" style="margin-top:10px">
+      <div class="tc" data-n="4000000000003220"><code>4000 0000 0000 3220</code><em>always challenge → succeed</em></div>
+      <div class="tc" data-n="4000008400001629"><code>4000 0084 0000 1629</code><em>challenge → then decline</em></div>
+      <div class="tc" data-n="4242424242424242"><code>4242 4242 4242 4242</code><em>no challenge (control)</em></div>
+    </div>
+    <div class="note">Tap a card to copy it. Any future expiry, any CVC, any postcode.</div>
+    <button id="btnPay" disabled>Pay €15.00</button>
+  </div>
+
+  <div id="frameWrap" class="card">
+    <h2>Challenge frame</h2>
+    <iframe id="tdsFrame" title="3DS challenge"
+      allow="publickey-credentials-get *; payment *"></iframe>
+  </div>
+
+  <!-- ── Log ─────────────────────────────────────────────────── -->
+  <div class="card">
+    <h2>Event log</h2>
+    <div id="log"></div>
+    <button class="ghost" id="btnCopy">Copy log</button>
+    <button class="ghost" id="btnClear">Clear</button>
+  </div>
+
+</div>
+
+<script>
+/* ══════════════════════════════════════════════════════════════
+   MobiLoud 3DS test harness
+   Everything is instrumented. When it hangs, the log tells you where.
+   ══════════════════════════════════════════════════════════════ */
+
+const $  = s => document.querySelector(s);
+const qs = new URLSearchParams(location.search);
+const T0 = Date.now();
+let stripe, card, logLines = [];
+
+/* ── logging ─────────────────────────────────────────────────── */
+function log(msg, cls){
+  const t = ((Date.now()-T0)/1000).toFixed(2).padStart(6,' ');
+  logLines.push(`[${t}s] ${msg}`);
+  const el = document.createElement('div');
+  el.innerHTML = `<span class="t">[${t}s]</span> <span class="${cls||''}">${
+    String(msg).replace(/[<>&]/g, c => ({'<':'&lt;','>':'&gt;','&':'&amp;'}[c]))}</span>`;
+  $('#log').appendChild(el);
+  $('#log').scrollTop = 1e9;
+  try{ console.log('[3DS]', msg); }catch(e){}
+}
+function status(msg, cls){
+  const s = $('#status'); s.textContent = msg;
+  s.className = ''; if(cls) s.classList.add(cls);
+  log('STATUS: ' + msg, cls);
+}
+
+/* ── storage that survives a blocked localStorage ────────────── */
+const store = {
+  get(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } },
+  set(k,v){ try{ localStorage.setItem(k,v); }catch(e){} }
+};
+
+/* ── environment probes ──────────────────────────────────────── */
+function probe(){
+  const d = $('#diag'); d.innerHTML = '';
+  const row = (k, v, cls) => {
+    const el = document.createElement('div');
+    el.innerHTML = `<span>${k}</span><span class="${cls||''}">${v}</span>`;
+    d.appendChild(el);
+  };
+
+  // Are we inside a MobiLoud app? House convention: look for "canvas" in the UA.
+  const inApp = /canvas/i.test(navigator.userAgent);
+  row('MobiLoud app', inApp ? 'yes' : 'no (plain browser)', inApp ? 'ok' : 'warn');
+
+  const ua = navigator.userAgent;
+  row('User agent', ua, '');
+  row('UA length', ua.length + ' chars (spec allows 2048)',
+      ua.length > 2048 ? 'bad' : 'ok');
+
+  // Platform sniff, rough but useful in a log
+  let plat = 'unknown';
+  if(/iPhone|iPad|iPod/.test(ua)) plat = /Safari\//.test(ua) && /Version\//.test(ua)
+    ? 'iOS Safari' : 'iOS WKWebView';
+  else if(/Android/.test(ua)) plat = / wv[;)]/.test(ua) ? 'Android WebView' : 'Android Chrome';
+  row('Platform', plat, plat.includes('WebView') ? 'warn' : '');
+
+  // First-party cookies
+  try{
+    document.cookie = 'ml3ds_probe=1; SameSite=Lax; path=/';
+    const ok = document.cookie.includes('ml3ds_probe');
+    row('First-party cookies', ok ? 'enabled' : 'BLOCKED', ok ? 'ok' : 'bad');
+  }catch(e){ row('First-party cookies', 'error: '+e.message, 'bad'); }
+
+  // SameSite=None; Secure cookie, the one the 3DS result POST needs
+  try{
+    document.cookie = 'ml3ds_none=1; SameSite=None; Secure; path=/';
+    const ok = document.cookie.includes('ml3ds_none');
+    row('SameSite=None cookie', ok ? 'accepted' : 'REJECTED', ok ? 'ok' : 'bad');
+  }catch(e){ row('SameSite=None cookie', 'error', 'bad'); }
+
+  // DOM storage. Android WebView defaults this to OFF.
+  try{
+    localStorage.setItem('ml3ds','1'); localStorage.removeItem('ml3ds');
+    row('localStorage', 'available', 'ok');
+  }catch(e){ row('localStorage', 'BLOCKED — ' + e.name, 'bad'); }
+  try{
+    sessionStorage.setItem('ml3ds','1'); sessionStorage.removeItem('ml3ds');
+    row('sessionStorage', 'available', 'ok');
+  }catch(e){ row('sessionStorage', 'BLOCKED — ' + e.name, 'bad'); }
+  row('IndexedDB', ('indexedDB' in window) ? 'present' : 'MISSING',
+      ('indexedDB' in window) ? 'ok' : 'bad');
+
+  // Storage Access API. Its presence means ITP-style partitioning is in play.
+  row('Storage Access API', ('hasStorageAccess' in document) ? 'present' : 'absent',
+      ('hasStorageAccess' in document) ? 'warn' : '');
+
+  row('Secure context', window.isSecureContext ? 'yes' : 'NO (breaks Secure cookies)',
+      window.isSecureContext ? 'ok' : 'bad');
+  row('Origin', location.origin, '');
+  row('Top-level', (window.top === window.self) ? 'yes' : 'no (we are framed)', '');
+
+  log('Probes complete. Platform=' + plat + ' inApp=' + inApp);
+}
+
+/* ── window.open probe, run only on a real tap ───────────────── */
+function probePopup(){
+  let w = null;
+  try{ w = window.open('about:blank', '_blank'); }catch(e){}
+  if(w){ log('window.open: allowed (closing)', 'ok'); try{ w.close(); }catch(e){} }
+  else  { log('window.open: BLOCKED or unhandled — returned null', 'bad'); }
+}
+
+/* ── boot ────────────────────────────────────────────────────── */
+function boot(){
+  probe();
+
+  // restore keys: URL param wins, then saved
+  const pk = qs.get('pk') || store.get('ml3ds_pk') || '';
+  const cs = qs.get('cs') || qs.get('client_secret') || store.get('ml3ds_cs') || '';
+  $('#pk').value = pk; $('#cs').value = cs;
+  $('#pk').addEventListener('input', e => { store.set('ml3ds_pk', e.target.value); initStripe(); });
+  $('#cs').addEventListener('input', e => store.set('ml3ds_cs', e.target.value));
+
+  if(qs.get('api')) $('#btnFetch').style.display = 'block';
+
+  // mode radio styling
+  document.querySelectorAll('.mode').forEach(m =>
+    m.addEventListener('click', () => {
+      document.querySelectorAll('.mode').forEach(x => x.classList.remove('on'));
+      m.classList.add('on');
+      log('Mode set to: ' + m.querySelector('input').value);
+    }));
+
+  // copy test cards
+  document.querySelectorAll('.tc').forEach(el =>
+    el.addEventListener('click', () => {
+      const n = el.dataset.n;
+      navigator.clipboard?.writeText(n).then(
+        () => log('Copied ' + n + ' to clipboard'),
+        () => log('Clipboard blocked. Card is ' + n, 'warn'));
+    }));
+
+  $('#btnProbe').onclick = () => { probe(); probePopup(); };
+  $('#btnCopy').onclick  = () => navigator.clipboard?.writeText(logLines.join('\n'))
+      .then(()=>log('Log copied'), ()=>log('Clipboard blocked','warn'));
+  $('#btnClear').onclick = () => { logLines = []; $('#log').innerHTML = ''; };
+  $('#btnFetch').onclick = fetchIntent;
+  $('#btnPay').onclick   = pay;
+
+  initStripe();
+  handleReturn();          // are we coming back from a top-level redirect?
+  log('Harness ready. Origin ' + location.origin);
+}
+
+function initStripe(){
+  const pk = $('#pk').value.trim();
+  $('#envPill').textContent = pk.startsWith('pk_test_') ? 'TEST MODE'
+    : pk.startsWith('pk_live_') ? 'LIVE — CAREFUL' : 'no key';
+  $('#envPill').style.color = pk.startsWith('pk_live_') ? 'var(--bad)' : 'var(--dim)';
+  if(!pk.startsWith('pk_')) { $('#btnPay').disabled = true; return; }
+  if(stripe) return;                       // Stripe.js cannot be re-keyed in place
+  try{
+    stripe = Stripe(pk);
+    const els = stripe.elements();
+    card = els.create('card', { style:{ base:{
+      color:'#e8eaed', fontSize:'16px', fontFamily:'monospace',
+      '::placeholder':{ color:'#6b7280' } } } });
+    card.mount('#card-element');
+    card.on('change', e => { if(e.error) log('Card element: ' + e.error.message, 'warn'); });
+    $('#btnPay').disabled = false;
+    log('Stripe.js initialised', 'ok');
+  }catch(e){ log('Stripe init failed: ' + e.message, 'bad'); }
+}
+
+/* ── optional: fetch an intent from the Worker ───────────────── */
+async function fetchIntent(){
+  const api = qs.get('api');
+  status('Creating payment intent…');
+  try{
+    const r = await fetch(api.replace(/\/$/,'') + '/intent', { method:'POST' });
+    const j = await r.json();
+    if(!j.client_secret) throw new Error(j.error || 'no client_secret returned');
+    $('#cs').value = j.client_secret; store.set('ml3ds_cs', j.client_secret);
+    if(j.publishable_key && !$('#pk').value){
+      $('#pk').value = j.publishable_key; store.set('ml3ds_pk', j.publishable_key); initStripe();
+    }
+    status('Intent ready', 'ok'); log('Intent created: ' + j.client_secret.split('_secret')[0]);
+  }catch(e){ status('Intent failed', 'bad'); log('Fetch intent error: ' + e.message, 'bad'); }
+}
+
+/* ── the payment ─────────────────────────────────────────────── */
+async function pay(){
+  const cs   = $('#cs').value.trim();
+  const mode = document.querySelector('input[name=mode]:checked').value;
+  if(!cs){ status('Paste a client secret first', 'bad'); return; }
+
+  $('#btnPay').disabled = true;
+  status('Confirming…');
+  log('─── PAY START ─── mode=' + mode);
+  store.set('ml3ds_mode', mode);
+
+  const returnUrl = location.origin +
+    location.pathname.replace(/[^/]*$/,'') + 'return.html';
+  log('return_url = ' + returnUrl);
+
+  try{
+    if(mode === 'stripe'){
+      // Let Stripe.js do everything, including showing its own overlay.
+      log('Calling confirmCardPayment with default action handling');
+      const r = await stripe.confirmCardPayment(cs, { payment_method:{ card } });
+      return report(r);
+    }
+
+    // Modes iframe + redirect: we take control of next_action ourselves.
+    log('Calling confirmCardPayment with handleActions:false');
+    const r = await stripe.confirmCardPayment(cs,
+      { payment_method:{ card }, return_url: returnUrl },
+      { handleActions:false });
+
+    if(r.error){ return report(r); }
+
+    const pi = r.paymentIntent;
+    log('PaymentIntent status = ' + pi.status);
+
+    if(pi.status !== 'requires_action'){
+      log('No challenge required by this card. Frictionless.', 'warn');
+      return report(r);
+    }
+
+    const na = pi.next_action;
+    log('next_action.type = ' + (na && na.type));
+    const url = na && na.redirect_to_url && na.redirect_to_url.url;
+    if(!url){ log('No redirect_to_url present. Cannot continue manually.', 'bad');
+      return report(r); }
+    log('Challenge URL host = ' + new URL(url).host);
+
+    if(mode === 'redirect'){
+      status('Redirecting to challenge…');
+      log('Top-level navigation now. Log ends here, continues on return.html.');
+      log('>>> TICK "Preserve Log" IN DEVTOOLS OR YOU LOSE THIS <<<', 'warn');
+      setTimeout(() => { window.location = url; }, 250);
+      return;
+    }
+
+    // ── manual iframe ──
+    status('Challenge open. Complete it in the frame.');
+    $('#frameWrap').classList.add('on');
+    $('#tdsFrame').src = url;
+    log('Iframe src set. Waiting for postMessage from return.html…');
+    log('Parent origin for the handshake: ' + location.origin);
+
+    // If nothing comes back, say so rather than spinning forever.
+    window.__ml3dsTimer = setTimeout(() => {
+      log('NO postMessage after 90s. This is the "loads but never completes" symptom.', 'bad');
+      status('Hung — no completion message', 'bad');
+      log('Next: check the frame\'s network log for the result POST, and whether '
+        + 'the session cookie was attached to it.');
+    }, 90000);
+
+  }catch(e){
+    log('Exception: ' + e.message, 'bad');
+    status('Exception', 'bad');
+    $('#btnPay').disabled = false;
+  }
+}
+
+/* ── postMessage handshake from return.html ──────────────────── */
+window.addEventListener('message', async ev => {
+  log('postMessage received. origin=' + ev.origin + ' data=' + JSON.stringify(ev.data));
+  if(ev.origin !== location.origin){
+    log('Origin mismatch, ignoring. Expected ' + location.origin, 'warn');
+    return;
+  }
+  clearTimeout(window.__ml3dsTimer);
+  $('#frameWrap').classList.remove('on');
+  $('#tdsFrame').src = 'about:blank';
+  status('Challenge finished, checking result…');
+  await finalCheck();
+});
+
+/* ── coming back from a top-level redirect ───────────────────── */
+async function handleReturn(){
+  const back = qs.get('back');
+  if(!back) return;
+  log('Returned from top-level redirect', 'ok');
+  const cs = qs.get('client_secret') || $('#cs').value.trim();
+  if(cs){ $('#cs').value = cs; }
+  if(!stripe){ log('Stripe not initialised yet, cannot poll. Paste the key.', 'warn'); return; }
+  await finalCheck();
+}
+
+/* ── ask Stripe what actually happened ───────────────────────── */
+async function finalCheck(){
+  const cs = $('#cs').value.trim();
+  try{
+    const { paymentIntent, error } = await stripe.retrievePaymentIntent(cs);
+    if(error){ log('retrieve error: ' + error.message, 'bad');
+      return status('Could not read result', 'bad'); }
+    log('Final PaymentIntent status = ' + paymentIntent.status,
+        paymentIntent.status === 'succeeded' ? 'ok' : 'warn');
+    if(paymentIntent.status === 'succeeded'){
+      status('SUCCEEDED — the full flow works here', 'ok');
+    }else if(paymentIntent.status === 'requires_payment_method'){
+      status('Authentication failed or was cancelled', 'bad');
+    }else{
+      status('Ended as: ' + paymentIntent.status, 'warn');
+    }
+  }catch(e){ log('finalCheck exception: ' + e.message, 'bad'); }
+  $('#btnPay').disabled = false;
+  log('─── PAY END ───');
+}
+
+function report(r){
+  if(r.error){
+    log('Stripe error [' + (r.error.code||'?') + '] ' + r.error.message, 'bad');
+    status('Error: ' + r.error.message, 'bad');
+  }else{
+    log('Result status = ' + r.paymentIntent.status,
+        r.paymentIntent.status === 'succeeded' ? 'ok' : 'warn');
+    status(r.paymentIntent.status === 'succeeded'
+      ? 'SUCCEEDED — the full flow works here' : r.paymentIntent.status,
+      r.paymentIntent.status === 'succeeded' ? 'ok' : 'warn');
+  }
+  $('#btnPay').disabled = false;
+  log('─── PAY END ───');
+}
+
+/* catch anything that blows up silently */
+window.addEventListener('error', e =>
+  log('window.onerror: ' + e.message + ' @ ' + e.filename + ':' + e.lineno, 'bad'));
+window.addEventListener('unhandledrejection', e =>
+  log('unhandled promise rejection: ' + (e.reason && e.reason.message || e.reason), 'bad'));
+
+boot();
+</script>
+</body>
+</html>
