@@ -1,3 +1,5 @@
 .DS_Store
 *.local
 .env
+results.md
+intents.txt

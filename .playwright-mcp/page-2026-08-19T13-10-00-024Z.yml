@@ -1,0 +1,169 @@
+- generic [active] [ref=f17e1]:
+  - link "Skip to content" [ref=f17e2] [cursor=pointer]:
+    - /url: "#MainContent"
+  - banner [ref=f17e5]:
+    - navigation [ref=f17e6]:
+      - list [ref=f17e7]:
+        - listitem [ref=f17e8]:
+          - link "Home" [ref=f17e9] [cursor=pointer]:
+            - /url: /
+        - listitem [ref=f17e11]:
+          - link "Catalog" [ref=f17e12] [cursor=pointer]:
+            - /url: /collections/all
+        - listitem [ref=f17e14]:
+          - link "Contact" [ref=f17e15] [cursor=pointer]:
+            - /url: /pages/contact
+    - heading [level=1] [ref=f17e17]:
+      - link "mobiloud-staging-store" [ref=f17e18] [cursor=pointer]:
+        - /url: /
+    - generic [ref=f17e19]:
+      - group [ref=f17e21]:
+        - button "Search" [ref=f17e22] [cursor=pointer]
+      - link "Log in" [ref=f17e26] [cursor=pointer]:
+        - /url: https://mobiloud-staging-store.myshopify.com/customer_authentication/redirect?locale=en&region_country=GB
+      - button "Cart" [ref=f17e29] [cursor=pointer]
+  - main [ref=f17e33]:
+    - generic [ref=f17e38]:
+      - heading "Generated test data" [level=2] [ref=f17e39]
+      - paragraph [ref=f17e41]: A theme and populated test store by Shopify to help you test commerce primitives.
+      - link "Shop products" [ref=f17e43] [cursor=pointer]:
+        - /url: /collections/all
+    - generic [ref=f17e46]:
+      - heading [level=2] [ref=f17e48]:
+        - strong [ref=f17e49]: Featured products
+      - generic [ref=f17e50]:
+        - list "Slider" [ref=f17e51]:
+          - listitem [ref=f17e52]:
+            - generic [ref=f17e54]:
+              - img "Top and bottom view of a snowboard. The top view shows a stylized scene of water, trees, mountains, sky and a moon in blue colours. The bottom view has a blue liquid, drippy background with the text “liquid” in a stylized script typeface." [ref=f17e58]
+              - generic [ref=f17e61]:
+                - heading [level=3] [ref=f17e62]:
+                  - 'link "The Collection Snowboard: Liquid" [ref=f17e63] [cursor=pointer]':
+                    - /url: /products/the-collection-snowboard-liquid
+                - generic [ref=f17e67]:
+                  - generic [ref=f17e68]: Regular price
+                  - generic [ref=f17e69]: £749.95
+          - listitem [ref=f17e70]:
+            - generic [ref=f17e72]:
+              - img "Top and bottom view of a snowboard. The top view shows a pixelated Shopify bag logo and a pixelated character reviewing a clipboard with a questioning expression with a bright green-blue background. The bottom view is a pattern of many pixel characters with a bright green-blue background." [ref=f17e76]
+              - generic [ref=f17e79]:
+                - heading [level=3] [ref=f17e80]:
+                  - link "The Multi-location Snowboard" [ref=f17e81] [cursor=pointer]:
+                    - /url: /products/the-multi-location-snowboard
+                - generic [ref=f17e85]:
+                  - generic [ref=f17e86]: Regular price
+                  - generic [ref=f17e87]: £729.95
+          - listitem [ref=f17e88]:
+            - generic [ref=f17e90]:
+              - img "Top and bottom view of a snowboard. The top view shows abstract circles and lines in shades of teal. The bottom view shows abstract circles and lines in shades of purple and blue with the text “SHOPIFY” in a sans serif typeface on top." [ref=f17e94]
+              - generic [ref=f17e97]:
+                - heading [level=3] [ref=f17e98]:
+                  - link "The Complete Snowboard" [ref=f17e99] [cursor=pointer]:
+                    - /url: /products/the-complete-snowboard
+                - generic [ref=f17e103]:
+                  - generic [ref=f17e104]: Regular price
+                  - generic [ref=f17e105]: £699.95
+          - listitem [ref=f17e106]:
+            - generic [ref=f17e108]:
+              - generic [ref=f17e109]:
+                - img "Top and bottom view of a snowboard. The top view shows pixelated clouds, with the top-most one being the shape of the Shopify bag logo. The bottom view has a pixelated cloudy sky with blue, pink and purple colours." [ref=f17e112]
+                - generic [ref=f17e113]: Sale
+              - generic [ref=f17e117]:
+                - heading [level=3] [ref=f17e118]:
+                  - link "The Compare at Price Snowboard Sale" [ref=f17e119] [cursor=pointer]:
+                    - /url: /products/the-compare-at-price-snowboard
+                    - text: The Compare at Price Snowboard
+                - generic [ref=f17e123]:
+                  - generic [ref=f17e124]: Regular price
+                  - generic [ref=f17e125]: £885.95
+                  - generic [ref=f17e127]: Sale price
+                  - generic [ref=f17e128]: £785.95
+          - listitem [ref=f17e129]:
+            - generic [ref=f17e131]:
+              - img "Top and bottom view of a snowboard. The top view shows stylized hydrogen bonds and the bottom view shows “H2” in a brush script typeface." [ref=f17e135]
+              - generic [ref=f17e138]:
+                - heading [level=3] [ref=f17e139]:
+                  - 'link "The Collection Snowboard: Hydrogen" [ref=f17e140] [cursor=pointer]':
+                    - /url: /products/the-collection-snowboard-hydrogen
+                - generic [ref=f17e144]:
+                  - generic [ref=f17e145]: Regular price
+                  - generic [ref=f17e146]: £600.00
+        - generic [ref=f17e147]:
+          - button "Slide left" [disabled] [ref=f17e148] [cursor=pointer]
+          - generic [ref=f17e150]:
+            - generic [ref=f17e151]: "1"
+            - generic [ref=f17e152]: /
+            - generic [ref=f17e153]: of
+            - generic [ref=f17e154]: "3"
+          - button "Slide right" [ref=f17e155] [cursor=pointer]
+    - generic [ref=f17e163]:
+      - heading "Stay hydrated" [level=2] [ref=f17e164]
+      - paragraph [ref=f17e166]: Try our wax subscription so you can fly high, but never dry.
+      - link "Get waxy now" [ref=f17e167] [cursor=pointer]:
+        - /url: /products/selling-plans-ski-wax
+    - generic [ref=f17e170]:
+      - heading [level=2] [ref=f17e172]:
+        - strong [ref=f17e173]: Collections
+      - list [ref=f17e175]:
+        - listitem [ref=f17e176]:
+          - heading [level=3] [ref=f17e185]:
+            - link [ref=f17e186] [cursor=pointer]:
+              - /url: /collections/hydrogen
+        - listitem [ref=f17e189]:
+          - heading [level=3] [ref=f17e198]:
+            - link [ref=f17e199] [cursor=pointer]:
+              - /url: /collections/automated-collection
+  - contentinfo [ref=f17e203]:
+    - generic [ref=f17e205]:
+      - generic [ref=f17e206]:
+        - heading "Quick links" [level=2] [ref=f17e207]
+        - list [ref=f17e208]:
+          - listitem [ref=f17e209]:
+            - link "Home" [ref=f17e210] [cursor=pointer]:
+              - /url: /
+          - listitem [ref=f17e211]:
+            - link "Catalog" [ref=f17e212] [cursor=pointer]:
+              - /url: /collections/all
+          - listitem [ref=f17e213]:
+            - link "Contact" [ref=f17e214] [cursor=pointer]:
+              - /url: /pages/contact
+      - generic [ref=f17e216]:
+        - heading "© 2023 / Shopify, Inc." [level=2] [ref=f17e217]
+        - paragraph [ref=f17e219]: ©2023/ Shopify, Inc.
+      - generic [ref=f17e220]:
+        - heading "Resources" [level=2] [ref=f17e221]
+        - list [ref=f17e223]:
+          - listitem [ref=f17e224]:
+            - link "Generated test data docs" [ref=f17e225] [cursor=pointer]:
+              - /url: https://shopify.dev/docs/apps/tools/development-stores/generated-data
+          - listitem [ref=f17e226]:
+            - link "GraphiQL API explorer" [ref=f17e227] [cursor=pointer]:
+              - /url: https://shopify.dev/docs/apps/tools/graphiql-admin-api
+    - generic [ref=f17e228]:
+      - generic [ref=f17e231]:
+        - generic [ref=f17e232]: Payment methods
+        - list [ref=f17e233]:
+          - listitem [ref=f17e234]:
+            - img "Visa" [ref=f17e235]
+          - listitem [ref=f17e240]:
+            - img "Mastercard" [ref=f17e241]
+          - listitem [ref=f17e248]:
+            - img "American Express" [ref=f17e249]
+          - listitem [ref=f17e254]:
+            - img "PayPal" [ref=f17e255]
+          - listitem [ref=f17e261]:
+            - img "Diners Club" [ref=f17e262]
+          - listitem [ref=f17e266]:
+            - img "Discover" [ref=f17e267]
+      - generic [ref=f17e277]:
+        - generic [ref=f17e278]:
+          - text: © 2026,
+          - link "mobiloud-staging-store" [ref=f17e279] [cursor=pointer]:
+            - /url: /
+        - link "Powered by Shopify" [ref=f17e281] [cursor=pointer]:
+          - /url: https://www.shopify.com?utm_campaign=poweredby&utm_medium=shopify&utm_source=onlinestore
+        - list [ref=f17e282]:
+          - listitem [ref=f17e283]:
+            - text: ·
+            - link "Privacy policy" [ref=f17e285] [cursor=pointer]:
+              - /url: /policies/privacy-policy

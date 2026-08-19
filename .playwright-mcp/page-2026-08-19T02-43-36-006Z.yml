@@ -1,0 +1,282 @@
+- generic [ref=f17e5]:
+  - generic [ref=f17e6]:
+    - generic:
+      - status
+  - generic [ref=f17e10]:
+    - link "Skip to content":
+      - /url: "#AppFrameMain"
+    - generic [ref=f17e16]:
+      - generic [ref=f17e21] [cursor=pointer]:
+        - img "Shopify" [ref=f17e22]
+        - img "Shopify" [ref=f17e23]
+      - generic [ref=f17e25]:
+        - button "Search ⌘ K" [ref=f17e390] [cursor=pointer]:
+          - generic [ref=f17e391]:
+            - generic "Search" [ref=f17e393]
+            - generic [ref=f17e394]:
+              - generic [ref=f17e395]: ⌘
+              - generic [ref=f17e396]: K
+        - toolbar [ref=f17e430]:
+          - generic [ref=f17e432]:
+            - paragraph [ref=f17e440]
+            - generic [ref=f17e441]:
+              - button [ref=f17e444] [cursor=pointer]: Discard
+              - button [disabled] [ref=f17e447]:
+                - alert [ref=f17e448]:
+                  - status [ref=f17e449]
+                - text: Save
+      - generic [ref=f17e38]:
+        - generic [ref=f17e40]:
+          - button "Sidekick" [ref=f17e44] [cursor=pointer]
+          - button "Alerts Feed - 0 unseen alerts" [ref=f17e61] [cursor=pointer]
+        - button "Vitor Argos" [ref=f17e82] [cursor=pointer]:
+          - generic [ref=f17e85]:
+            - img "mobiloud-staging-store" [ref=f17e89]:
+              - generic [ref=f17e90]: MOB
+            - paragraph [ref=f17e92]: mobiloud-staging-store
+            - generic [ref=f17e93]: dev
+    - generic [ref=f17e96]:
+      - generic "Navigation" [ref=f17e97]:
+        - navigation [ref=f17e99]:
+          - generic [ref=f17e104]:
+            - generic [ref=f17e105]:
+              - list [ref=f17e107]:
+                - listitem [ref=f17e108]:
+                  - link "Home" [ref=f17e111] [cursor=pointer]:
+                    - /url: /store/mobiloud-staging-store
+                - listitem [ref=f17e122]:
+                  - link "Orders 7" [ref=f17e125] [cursor=pointer]:
+                    - /url: /store/mobiloud-staging-store/orders
+                    - generic [ref=f17e135]: Orders
+                    - generic [ref=f17e136]: "7"
+                - listitem [ref=f17e142]:
+                  - link "Products" [ref=f17e145] [cursor=pointer]:
+                    - /url: /store/mobiloud-staging-store/products
+                - listitem [ref=f17e157]:
+                  - link "Customers" [ref=f17e160] [cursor=pointer]:
+                    - /url: /store/mobiloud-staging-store/customers
+                - listitem [ref=f17e173]:
+                  - link "Growth" [ref=f17e176] [cursor=pointer]:
+                    - /url: /store/mobiloud-staging-store/growth
+                - listitem [ref=f17e191]:
+                  - link "Discounts" [ref=f17e194] [cursor=pointer]:
+                    - /url: /store/mobiloud-staging-store/discounts
+                - listitem [ref=f17e208]:
+                  - link "Content" [ref=f17e211] [cursor=pointer]:
+                    - /url: /store/mobiloud-staging-store/content/metaobjects
+                - listitem [ref=f17e228]:
+                  - link "Markets" [ref=f17e231] [cursor=pointer]:
+                    - /url: /store/mobiloud-staging-store/markets
+                - listitem [ref=f17e244]:
+                  - link "Finance" [ref=f17e247] [cursor=pointer]:
+                    - /url: /store/mobiloud-staging-store/finance
+                - listitem [ref=f17e258]:
+                  - link "Analytics" [ref=f17e261] [cursor=pointer]:
+                    - /url: /store/mobiloud-staging-store/analytics
+              - list [ref=f17e276]:
+                - listitem [ref=f17e277]:
+                  - button "Sales channels" [ref=f17e279] [cursor=pointer]:
+                    - strong [ref=f17e281]:
+                      - generic: Sales channels
+                  - list [ref=f17e284]:
+                    - button [ref=f17e285]:
+                      - list [ref=f17e286]:
+                        - listitem [ref=f17e287]:
+                          - link "Online Store" [ref=f17e290] [cursor=pointer]:
+                            - /url: /store/mobiloud-staging-store/themes?appLoadId=0b720744-8e0d-48b9-bbc8-238440be1a0f
+                    - button [ref=f17e295]:
+                      - list [ref=f17e296]:
+                        - listitem [ref=f17e297]:
+                          - link "Agentic" [ref=f17e300] [cursor=pointer]:
+                            - /url: /store/mobiloud-staging-store/apps/agentic?appLoadId=d008284d-f452-478f-bdb0-429b1c62bf64
+                  - status [ref=f17e305]
+                - listitem [ref=f17e306]:
+                  - button "Apps" [ref=f17e308] [cursor=pointer]:
+                    - strong [ref=f17e310]:
+                      - generic: Apps
+                  - list [ref=f17e313]:
+                    - button [disabled] [ref=f17e314]:
+                      - list [ref=f17e315]:
+                        - listitem [ref=f17e316]:
+                          - link "Flow" [disabled] [ref=f17e319] [cursor=pointer]:
+                            - /url: /store/mobiloud-staging-store/apps/flow?appLoadId=6755a5e1-2a3f-4a9d-acf6-84241ea35428
+                    - listitem
+                    - button [ref=f17e324]:
+                      - list [ref=f17e325]:
+                        - listitem [ref=f17e326]:
+                          - generic [ref=f17e328]:
+                            - link "Mobiloud Staging" [ref=f17e329] [cursor=pointer]:
+                              - /url: /store/mobiloud-staging-store/apps/mobiloud-staging?appLoadId=a0c06d55-b152-4c53-ae39-098ec8c7959d
+                            - button "Pin to your navigation" [ref=f17e335] [cursor=pointer]: •
+                  - status [ref=f17e341]
+            - list [ref=f17e343]:
+              - listitem [ref=f17e344]:
+                - link "Settings" [ref=f17e347] [cursor=pointer]:
+                  - /url: /store/mobiloud-staging-store/settings
+      - main [ref=f17e354]:
+        - generic [ref=f17e359]:
+          - generic [ref=f17e361]:
+            - navigation "Breadcrumbs for Mobiloud Staging" [ref=f17e363]:
+              - generic [ref=f17e364]:
+                - generic [ref=f17e365] [cursor=pointer]
+                - heading "Mobiloud Staging" [level=1] [ref=f17e367]
+            - button "More actions" [ref=f17e371] [cursor=pointer]
+          - iframe [active] [ref=f17e2]:
+            - generic [ref=f18e3]:
+              - generic [ref=f18e4]:
+                - status:
+                  - paragraph [ref=f18e5]: Settings. This page is ready
+                - heading "Settings" [level=1] [ref=f18e10]
+              - generic [ref=f18e13]:
+                - list [ref=f18e17]:
+                  - listitem [ref=f18e18]:
+                    - link "Push Notifications" [ref=f18e19] [cursor=pointer]:
+                      - /url: /?section=push-notifications
+                  - listitem [ref=f18e24]:
+                    - link "Tags" [ref=f18e25] [cursor=pointer]:
+                      - /url: /?section=tags
+                  - listitem [ref=f18e31]:
+                    - link "Universal Links" [ref=f18e32] [cursor=pointer]:
+                      - /url: /?section=universal-links
+                  - listitem [ref=f18e37]:
+                    - link "Webhooks" [ref=f18e38] [cursor=pointer]:
+                      - /url: /?section=webhooks
+                  - listitem [ref=f18e45]:
+                    - link "App Exclusive Products" [ref=f18e46] [cursor=pointer]:
+                      - /url: /?section=app-exclusive-products
+                  - listitem [ref=f18e53]:
+                    - link "Code Injection" [ref=f18e54] [cursor=pointer]:
+                      - /url: /?section=code-injection
+                - generic [ref=f18e62]:
+                  - generic [ref=f18e65]:
+                    - switch "Enable code injection" [checked] [ref=f18e66] [cursor=pointer]
+                    - generic [ref=f18e68]:
+                      - heading "Enable code injection" [level=3] [ref=f18e69]
+                      - paragraph [ref=f18e70]: Runs your published snippets on your store. Turning it off pauses all of them immediately — no save needed.
+                      - generic [ref=f18e72]:
+                        - generic [ref=f18e73]: 1.3 KB of 122.1 KB used
+                        - generic [ref=f18e75]:
+                          - progressbar [ref=f18e76]
+                          - generic [ref=f18e77]: 1.1032%
+                    - button "Open preview" [ref=f18e81] [cursor=pointer]
+                  - generic [ref=f18e83]:
+                    - heading "Code injection" [level=2] [ref=f18e84]
+                    - paragraph [ref=f18e85]: Custom CSS / JavaScript / HTML snippets you write.
+                    - generic [ref=f18e88]:
+                      - generic [ref=f18e91]:
+                        - button "Test hide header Success Live Info App only" [ref=f18e92] [cursor=pointer]:
+                          - generic [ref=f18e97]: Test hide header
+                          - generic [ref=f18e98]:
+                            - generic [ref=f18e99]: Success
+                            - generic [ref=f18e100]: Live
+                          - generic [ref=f18e101]:
+                            - generic [ref=f18e102]: Info
+                            - generic [ref=f18e103]: App only
+                        - generic [ref=f18e104]:
+                          - switch "Enable Test hide header" [checked] [ref=f18e105] [cursor=pointer]
+                          - button "More actions" [ref=f18e108] [cursor=pointer]
+                      - generic [ref=f18e115]:
+                        - separator [ref=f18e116]
+                        - generic [ref=f18e118]:
+                          - button "Draft badge test Off" [ref=f18e119] [cursor=pointer]:
+                            - generic [ref=f18e124]: Draft badge test
+                            - generic [ref=f18e125]: "Off"
+                          - generic [ref=f18e127]:
+                            - switch "Enable Draft badge test" [ref=f18e128] [cursor=pointer]
+                            - button "More actions" [ref=f18e131] [cursor=pointer]
+                      - generic [ref=f18e138]:
+                        - separator [ref=f18e139]
+                        - generic [ref=f18e141]:
+                          - button "HTML only test Attention Live · unpublished edits" [ref=f18e142] [cursor=pointer]:
+                            - generic [ref=f18e147]: HTML only test
+                            - generic [ref=f18e148]:
+                              - generic [ref=f18e149]: Attention
+                              - generic [ref=f18e150]: Live · unpublished edits
+                          - generic [ref=f18e151]:
+                            - switch "Enable HTML only test" [checked] [ref=f18e152] [cursor=pointer]
+                            - button "More actions" [ref=f18e155] [cursor=pointer]
+                      - generic [ref=f18e162]:
+                        - separator [ref=f18e163]
+                        - generic [ref=f18e164]:
+                          - generic [ref=f18e165]:
+                            - button "QA CRUD test Info Draft" [expanded] [ref=f18e514] [cursor=pointer]:
+                              - generic [ref=f18e171]: QA CRUD test
+                              - generic [ref=f18e172]:
+                                - generic [ref=f18e515]: Info
+                                - generic [ref=f18e173]: Draft
+                            - generic [ref=f18e174]:
+                              - switch "Enable QA CRUD test" [checked] [ref=f18e175] [cursor=pointer]
+                              - button "More actions" [ref=f18e178] [cursor=pointer]
+                          - generic [ref=f18e428]:
+                            - generic [ref=f18e429]:
+                              - generic [ref=f18e430]:
+                                - generic [ref=f18e432]:
+                                  - generic [ref=f18e433]: Name
+                                  - textbox "Name" [ref=f18e439]: QA CRUD test
+                                - generic [ref=f18e441]:
+                                  - generic [ref=f18e442]: Notes
+                                  - textbox "Notes" [ref=f18e448]: Automated QA sweep - safe to delete
+                              - generic [ref=f18e449]:
+                                - generic [ref=f18e451]:
+                                  - generic [ref=f18e452]: Applies to
+                                  - generic [ref=f18e455]:
+                                    - combobox "Applies to" [ref=f18e456]:
+                                      - option "All visitors" [selected]
+                                      - option "App users only (Canvas WebView)"
+                                    - generic [ref=f18e457]: All visitors
+                                - generic [ref=f18e466]:
+                                  - generic [ref=f18e467]: Pages
+                                  - generic [ref=f18e470]:
+                                    - combobox "Pages" [ref=f18e471]:
+                                      - option "All pages" [selected]
+                                      - option "Pages matching a regex (against the URL path)"
+                                    - generic [ref=f18e472]: All pages
+                              - generic [ref=f18e480]:
+                                - generic [ref=f18e481]: CSS
+                                - textbox "CSS" [ref=f18e487]: "body { outline: 6px solid magenta !important; } /* edit2 */"
+                              - generic [ref=f18e488]:
+                                - generic [ref=f18e489]: JavaScript
+                                - textbox "JavaScript" [ref=f18e495]: document.documentElement.setAttribute('data-ml-qa-js','ran');
+                              - generic [ref=f18e496]:
+                                - generic [ref=f18e497]: Head HTML
+                                - textbox "Head HTML" [ref=f18e503]: <meta name="ml-qa-head" content="crud-test">
+                                - generic [ref=f18e504]: Raw <head> tags (meta, link, script, style, base, title, noscript). Server-rendered only when published with All visitors + All pages — the iOS Smart App Banner needs that (Safari ignores JS-inserted tags, so previews/targeted snippets will not trigger it).
+                            - separator [ref=f18e505]
+                            - generic [ref=f18e506]:
+                              - generic [ref=f18e507]: Your draft differs from the live version.
+                              - button "Publish" [ref=f18e519] [cursor=pointer]
+                      - button "Add snippet" [ref=f18e186] [cursor=pointer]
+                  - generic [ref=f18e188]:
+                    - generic [ref=f18e189]:
+                      - heading "Templates" [level=2] [ref=f18e190]
+                      - generic [ref=f18e191]:
+                        - generic [ref=f18e192]: Info
+                        - generic [ref=f18e193]: Managed by MobiLoud
+                    - paragraph [ref=f18e194]: Ready-made snippets we maintain. When we release a new version you review the changes and choose when to apply them — nothing updates silently.
+                    - generic [ref=f18e197]:
+                      - generic [ref=f18e200]:
+                        - button "Apple Smart App Banner Success Live v1" [ref=f18e201] [cursor=pointer]:
+                          - generic [ref=f18e206]: Apple Smart App Banner
+                          - generic [ref=f18e207]:
+                            - generic [ref=f18e208]: Success
+                            - generic [ref=f18e209]: Live
+                          - generic [ref=f18e210]: v1
+                        - generic [ref=f18e212]:
+                          - switch "Enable Apple Smart App Banner" [checked] [ref=f18e213] [cursor=pointer]
+                          - button "More actions" [ref=f18e216] [cursor=pointer]
+                      - button "Add template" [ref=f18e225] [cursor=pointer]
+  - generic:
+    - generic:
+      - generic:
+        - generic:
+          - generic:
+            - generic: General shortcuts
+            - generic: Adding items to your store
+            - generic: Navigating your admin panel
+            - generic: Navigating settings
+    - generic [ref=f17e382]:
+      - separator "Resize sidebar" [ref=f17e383]
+      - complementary "Sidekick" [ref=f17e384]
+    - generic [ref=f17e455]:
+      - generic [ref=f17e456]: Code injection settings saved.
+      - button "Close" [ref=f17e458] [cursor=pointer]

@@ -1,0 +1,242 @@
+- generic [active] [ref=f4e1]:
+  - link "Skip to content" [ref=f4e2] [cursor=pointer]:
+    - /url: "#MainContent"
+  - banner [ref=f4e5]:
+    - navigation [ref=f4e6]:
+      - list [ref=f4e7]:
+        - listitem [ref=f4e8]:
+          - link "Home" [ref=f4e9] [cursor=pointer]:
+            - /url: /
+        - listitem [ref=f4e11]:
+          - link "Catalog" [ref=f4e12] [cursor=pointer]:
+            - /url: /collections/all
+        - listitem [ref=f4e14]:
+          - link "Contact" [ref=f4e15] [cursor=pointer]:
+            - /url: /pages/contact
+    - link "mobiloud-staging-store" [ref=f4e17] [cursor=pointer]:
+      - /url: /
+    - generic [ref=f4e18]:
+      - group [ref=f4e20]:
+        - button "Search" [ref=f4e21] [cursor=pointer]
+      - link "Log in" [ref=f4e25] [cursor=pointer]:
+        - /url: https://mobiloud-staging-store.myshopify.com/customer_authentication/redirect?locale=en&region_country=GB
+      - button "Cart" [ref=f4e28] [cursor=pointer]
+  - main [ref=f4e32]:
+    - 'heading "Collection: Products" [level=1] [ref=f4e37]':
+      - generic [ref=f4e38]: "Collection:"
+      - text: Products
+    - generic [ref=f4e41]:
+      - complementary [ref=f4e42]:
+        - generic [ref=f4e43]:
+          - group [ref=f4e45]:
+            - generic "Filter" [ref=f4e46] [cursor=pointer]
+          - generic [ref=f4e54]:
+            - heading "Sort by:" [level=2] [ref=f4e55]
+            - combobox "Sort by:" [ref=f4e57] [cursor=pointer]:
+              - option "Featured"
+              - option "Most relevant"
+              - option "Best selling"
+              - option "Alphabetically, A-Z" [selected]
+              - option "Alphabetically, Z-A"
+              - option "Price, low to high"
+              - option "Price, high to low"
+              - option "Date, old to new"
+              - option "Date, new to old"
+          - status [ref=f4e58]:
+            - heading "13 products" [level=2] [ref=f4e59]
+      - list [ref=f4e62]:
+        - listitem [ref=f4e63]:
+          - generic [ref=f4e65]:
+            - 'img "Gift card that shows text: Generated data gift card" [ref=f4e69]'
+            - generic [ref=f4e72]:
+              - heading [level=3] [ref=f4e73]:
+                - link "Gift Card" [ref=f4e74] [cursor=pointer]:
+                  - /url: /products/gift-card
+              - generic [ref=f4e78]:
+                - generic [ref=f4e79]: Regular price
+                - generic [ref=f4e80]: From £10.00
+        - listitem [ref=f4e81]:
+          - generic [ref=f4e83]:
+            - img "A bar of golden yellow wax" [ref=f4e87]
+            - generic [ref=f4e90]:
+              - heading [level=3] [ref=f4e91]:
+                - link "Selling Plans Ski Wax" [ref=f4e92] [cursor=pointer]:
+                  - /url: /products/selling-plans-ski-wax
+              - generic [ref=f4e96]:
+                - generic [ref=f4e97]: Regular price
+                - generic [ref=f4e98]: From £9.95
+        - listitem [ref=f4e99]:
+          - generic [ref=f4e101]:
+            - generic [ref=f4e102]:
+              - img "Top and bottom view of a snowboard. The top view shows 7 stacked hexagons and the bottom view shows a small, centred hexagonal logo for Hydrogen." [ref=f4e105]
+              - generic [ref=f4e106]: Sold out
+            - generic [ref=f4e110]:
+              - heading [level=3] [ref=f4e111]:
+                - link "The 3p Fulfilled Snowboard Sold out" [ref=f4e112] [cursor=pointer]:
+                  - /url: /products/the-3p-fulfilled-snowboard
+                  - text: The 3p Fulfilled Snowboard
+              - generic [ref=f4e116]:
+                - generic [ref=f4e117]: Regular price
+                - generic [ref=f4e118]: £2,629.95
+        - listitem [ref=f4e119]:
+          - generic [ref=f4e121]:
+            - img "Top and bottom view of a snowboard. The top view shows stylized hydrogen bonds and the bottom view shows “H2” in a brush script typeface." [ref=f4e125]
+            - generic [ref=f4e128]:
+              - heading [level=3] [ref=f4e129]:
+                - 'link "The Collection Snowboard: Hydrogen" [ref=f4e130] [cursor=pointer]':
+                  - /url: /products/the-collection-snowboard-hydrogen
+              - generic [ref=f4e134]:
+                - generic [ref=f4e135]: Regular price
+                - generic [ref=f4e136]: £600.00
+        - listitem [ref=f4e137]:
+          - generic [ref=f4e139]:
+            - img "Top and bottom view of a snowboard. The top view shows a stylized scene of water, trees, mountains, sky and a moon in blue colours. The bottom view has a blue liquid, drippy background with the text “liquid” in a stylized script typeface." [ref=f4e143]
+            - generic [ref=f4e146]:
+              - heading [level=3] [ref=f4e147]:
+                - 'link "The Collection Snowboard: Liquid" [ref=f4e148] [cursor=pointer]':
+                  - /url: /products/the-collection-snowboard-liquid
+              - generic [ref=f4e152]:
+                - generic [ref=f4e153]: Regular price
+                - generic [ref=f4e154]: £749.95
+        - listitem [ref=f4e155]:
+          - generic [ref=f4e157]:
+            - img "Top and bottom view of a snowboard. The top view shows a stylized scene of trees, mountains, sky and a sun in red colours. The bottom view has blue wavy lines in the background with the text “Oxygen” in a stylized script typeface." [ref=f4e161]
+            - generic [ref=f4e164]:
+              - heading [level=3] [ref=f4e165]:
+                - 'link "The Collection Snowboard: Oxygen" [ref=f4e166] [cursor=pointer]':
+                  - /url: /products/the-collection-snowboard-oxygen
+              - generic [ref=f4e170]:
+                - generic [ref=f4e171]: Regular price
+                - generic [ref=f4e172]: £1,025.00
+        - listitem [ref=f4e173]:
+          - generic [ref=f4e175]:
+            - generic [ref=f4e176]:
+              - img "Top and bottom view of a snowboard. The top view shows pixelated clouds, with the top-most one being the shape of the Shopify bag logo. The bottom view has a pixelated cloudy sky with blue, pink and purple colours." [ref=f4e179]
+              - generic [ref=f4e180]: Sale
+            - generic [ref=f4e184]:
+              - heading [level=3] [ref=f4e185]:
+                - link "The Compare at Price Snowboard Sale" [ref=f4e186] [cursor=pointer]:
+                  - /url: /products/the-compare-at-price-snowboard
+                  - text: The Compare at Price Snowboard
+              - generic [ref=f4e190]:
+                - generic [ref=f4e191]: Regular price
+                - generic [ref=f4e192]: £885.95
+                - generic [ref=f4e194]: Sale price
+                - generic [ref=f4e195]: £785.95
+        - listitem [ref=f4e196]:
+          - generic [ref=f4e198]:
+            - img "Top and bottom view of a snowboard. The top view shows abstract circles and lines in shades of teal. The bottom view shows abstract circles and lines in shades of purple and blue with the text “SHOPIFY” in a sans serif typeface on top." [ref=f4e202]
+            - generic [ref=f4e205]:
+              - heading [level=3] [ref=f4e206]:
+                - link "The Complete Snowboard" [ref=f4e207] [cursor=pointer]:
+                  - /url: /products/the-complete-snowboard
+              - generic [ref=f4e211]:
+                - generic [ref=f4e212]: Regular price
+                - generic [ref=f4e213]: £699.95
+        - listitem [ref=f4e214]:
+          - generic [ref=f4e216]:
+            - img "Top and bottom view of a snowboard. The top view shows a centred hexagonal logo for Hydrogen that appears to radiate outwards, as well as some overlapping hexagons at the bottom. The bottom view shows an abstract angular grid in purples." [ref=f4e220]
+            - generic [ref=f4e223]:
+              - heading [level=3] [ref=f4e224]:
+                - link "The Inventory Not Tracked Snowboard" [ref=f4e225] [cursor=pointer]:
+                  - /url: /products/the-inventory-not-tracked-snowboard
+              - generic [ref=f4e229]:
+                - generic [ref=f4e230]: Regular price
+                - generic [ref=f4e231]: £949.95
+        - listitem [ref=f4e232]:
+          - generic [ref=f4e234]:
+            - img "Top and bottom view of a snowboard. The top view shows a pixelated Shopify bag logo and a pixelated character reviewing a clipboard with a questioning expression with a bright green-blue background. The bottom view is a pattern of many pixel characters with a bright green-blue background." [ref=f4e238]
+            - generic [ref=f4e241]:
+              - heading [level=3] [ref=f4e242]:
+                - link "The Multi-location Snowboard" [ref=f4e243] [cursor=pointer]:
+                  - /url: /products/the-multi-location-snowboard
+              - generic [ref=f4e247]:
+                - generic [ref=f4e248]: Regular price
+                - generic [ref=f4e249]: £729.95
+        - listitem [ref=f4e250]:
+          - generic [ref=f4e252]:
+            - img "Top and bottom view of a snowboard. The top view shows an illustration with varied outlined shapes in black. The bottom view shows a black box character with an H pointing, and surrounded by black outlined illustrative elements." [ref=f4e256]
+            - generic [ref=f4e259]:
+              - heading [level=3] [ref=f4e260]:
+                - link "The Multi-managed Snowboard" [ref=f4e261] [cursor=pointer]:
+                  - /url: /products/the-multi-managed-snowboard
+              - generic [ref=f4e265]:
+                - generic [ref=f4e266]: Regular price
+                - generic [ref=f4e267]: £0.00
+        - listitem [ref=f4e268]:
+          - generic [ref=f4e270]:
+            - generic [ref=f4e271]:
+              - img "Top and bottom view of a snowboard. The top view shows a toggle at the top in shades of blue and yellow. The bottom view shows an abstract illustration of toggles in blues and yellows." [ref=f4e274]
+              - generic [ref=f4e275]: Sold out
+            - generic [ref=f4e279]:
+              - heading [level=3] [ref=f4e280]:
+                - link "The Out of Stock Snowboard Sold out" [ref=f4e281] [cursor=pointer]:
+                  - /url: /products/the-out-of-stock-snowboard
+                  - text: The Out of Stock Snowboard
+              - generic [ref=f4e285]:
+                - generic [ref=f4e286]: Regular price
+                - generic [ref=f4e287]: £885.95
+        - listitem [ref=f4e288]:
+          - generic [ref=f4e290]:
+            - img "The top and bottom view of a snowboard. The top has view is turquoise and black with graphics of trees. The bottom view is turquoise with the word hydrogen written in cursive." [ref=f4e294]
+            - generic [ref=f4e297]:
+              - heading [level=3] [ref=f4e298]:
+                - link "The Videographer Snowboard" [ref=f4e299] [cursor=pointer]:
+                  - /url: /products/the-videographer-snowboard
+              - generic [ref=f4e303]:
+                - generic [ref=f4e304]: Regular price
+                - generic [ref=f4e305]: £885.95
+  - contentinfo [ref=f4e307]:
+    - generic [ref=f4e309]:
+      - generic [ref=f4e310]:
+        - heading "Quick links" [level=2] [ref=f4e311]
+        - list [ref=f4e312]:
+          - listitem [ref=f4e313]:
+            - link "Home" [ref=f4e314] [cursor=pointer]:
+              - /url: /
+          - listitem [ref=f4e315]:
+            - link "Catalog" [ref=f4e316] [cursor=pointer]:
+              - /url: /collections/all
+          - listitem [ref=f4e317]:
+            - link "Contact" [ref=f4e318] [cursor=pointer]:
+              - /url: /pages/contact
+      - generic [ref=f4e320]:
+        - heading "© 2023 / Shopify, Inc." [level=2] [ref=f4e321]
+        - paragraph [ref=f4e323]: ©2023/ Shopify, Inc.
+      - generic [ref=f4e324]:
+        - heading "Resources" [level=2] [ref=f4e325]
+        - list [ref=f4e327]:
+          - listitem [ref=f4e328]:
+            - link "Generated test data docs" [ref=f4e329] [cursor=pointer]:
+              - /url: https://shopify.dev/docs/apps/tools/development-stores/generated-data
+          - listitem [ref=f4e330]:
+            - link "GraphiQL API explorer" [ref=f4e331] [cursor=pointer]:
+              - /url: https://shopify.dev/docs/apps/tools/graphiql-admin-api
+    - generic [ref=f4e332]:
+      - generic [ref=f4e335]:
+        - generic [ref=f4e336]: Payment methods
+        - list [ref=f4e337]:
+          - listitem [ref=f4e338]:
+            - img "Visa" [ref=f4e339]
+          - listitem [ref=f4e344]:
+            - img "Mastercard" [ref=f4e345]
+          - listitem [ref=f4e352]:
+            - img "American Express" [ref=f4e353]
+          - listitem [ref=f4e358]:
+            - img "PayPal" [ref=f4e359]
+          - listitem [ref=f4e365]:
+            - img "Diners Club" [ref=f4e366]
+          - listitem [ref=f4e370]:
+            - img "Discover" [ref=f4e371]
+      - generic [ref=f4e381]:
+        - generic [ref=f4e382]:
+          - text: © 2026,
+          - link "mobiloud-staging-store" [ref=f4e383] [cursor=pointer]:
+            - /url: /
+        - link "Powered by Shopify" [ref=f4e385] [cursor=pointer]:
+          - /url: https://www.shopify.com?utm_campaign=poweredby&utm_medium=shopify&utm_source=onlinestore
+        - list [ref=f4e386]:
+          - listitem [ref=f4e387]:
+            - text: ·
+            - link "Privacy policy" [ref=f4e389] [cursor=pointer]:
+              - /url: /policies/privacy-policy

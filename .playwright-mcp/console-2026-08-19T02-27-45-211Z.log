@@ -1,0 +1,5 @@
+[     866ms] [ERROR] Failed to load resource: the server responded with a status of 404 () @ https://cdn.shopify.com/shopify-marketing_assets/static/ShopifySans--regular.woff:0
+[    1215ms] [ERROR] Failed to load resource: the server responded with a status of 404 () @ https://mobiloud-staging-store.myshopify.com/favicon.ico:0
+[   23744ms] [ERROR] Framing 'https://shop.app/' violates the following Content Security Policy directive: "frame-ancestors 'none'". The request has been blocked.
+ @ :0
+[   23913ms] [LOG] MobiLoud Custom Pixel loaded (Mobile: false ) @ https://mobiloud-staging-store.myshopify.com/web-pixels@5f5c0921we198f819p6efddfcfm66c0f9a3/custom/web-pixel-249037174@1/sandbox/modern/:56

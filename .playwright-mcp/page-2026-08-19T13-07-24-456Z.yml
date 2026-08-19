@@ -1,0 +1,304 @@
+- generic [ref=f26e5]:
+  - generic [ref=f26e6]:
+    - generic:
+      - status
+  - generic [ref=f26e10]:
+    - link "Skip to content":
+      - /url: "#AppFrameMain"
+    - generic [ref=f26e16]:
+      - generic [ref=f26e21] [cursor=pointer]:
+        - img "Shopify" [ref=f26e22]
+        - img "Shopify" [ref=f26e23]
+      - button "Search ⌘ K" [ref=f26e31] [cursor=pointer]:
+        - generic [ref=f26e32]:
+          - generic "Search" [ref=f26e34]
+          - generic [ref=f26e35]:
+            - generic [ref=f26e36]: ⌘
+            - generic [ref=f26e37]: K
+      - generic [ref=f26e38]:
+        - generic [ref=f26e40]:
+          - button "Sidekick" [ref=f26e44] [cursor=pointer]
+          - button "Alerts Feed - 0 unseen alerts" [ref=f26e61] [cursor=pointer]
+        - button "Vitor Argos" [ref=f26e82] [cursor=pointer]:
+          - generic [ref=f26e85]:
+            - img "mobiloud-staging-store" [ref=f26e89]:
+              - generic [ref=f26e90]: MOB
+            - paragraph [ref=f26e92]: mobiloud-staging-store
+            - generic [ref=f26e93]: dev
+    - generic [ref=f26e96]:
+      - generic "Navigation" [ref=f26e97]:
+        - navigation [ref=f26e99]:
+          - generic [ref=f26e104]:
+            - generic [ref=f26e105]:
+              - list [ref=f26e107]:
+                - listitem [ref=f26e108]:
+                  - link "Home" [ref=f26e111] [cursor=pointer]:
+                    - /url: /store/mobiloud-staging-store
+                - listitem [ref=f26e122]:
+                  - link "Orders 7" [ref=f26e125] [cursor=pointer]:
+                    - /url: /store/mobiloud-staging-store/orders
+                    - generic [ref=f26e135]: Orders
+                    - generic [ref=f26e136]: "7"
+                - listitem [ref=f26e142]:
+                  - link "Products" [ref=f26e145] [cursor=pointer]:
+                    - /url: /store/mobiloud-staging-store/products
+                - listitem [ref=f26e157]:
+                  - link "Customers" [ref=f26e160] [cursor=pointer]:
+                    - /url: /store/mobiloud-staging-store/customers
+                - listitem [ref=f26e173]:
+                  - link "Growth" [ref=f26e176] [cursor=pointer]:
+                    - /url: /store/mobiloud-staging-store/growth
+                - listitem [ref=f26e191]:
+                  - link "Discounts" [ref=f26e194] [cursor=pointer]:
+                    - /url: /store/mobiloud-staging-store/discounts
+                - listitem [ref=f26e208]:
+                  - link "Content" [ref=f26e211] [cursor=pointer]:
+                    - /url: /store/mobiloud-staging-store/content/metaobjects
+                - listitem [ref=f26e228]:
+                  - link "Markets" [ref=f26e231] [cursor=pointer]:
+                    - /url: /store/mobiloud-staging-store/markets
+                - listitem [ref=f26e244]:
+                  - link "Finance" [ref=f26e247] [cursor=pointer]:
+                    - /url: /store/mobiloud-staging-store/finance
+                - listitem [ref=f26e258]:
+                  - link "Analytics" [ref=f26e261] [cursor=pointer]:
+                    - /url: /store/mobiloud-staging-store/analytics
+              - list [ref=f26e276]:
+                - listitem [ref=f26e277]:
+                  - button "Sales channels" [ref=f26e279] [cursor=pointer]:
+                    - strong [ref=f26e281]:
+                      - generic: Sales channels
+                  - list [ref=f26e284]:
+                    - button [ref=f26e285]:
+                      - list [ref=f26e286]:
+                        - listitem [ref=f26e287]:
+                          - link "Online Store" [ref=f26e290] [cursor=pointer]:
+                            - /url: /store/mobiloud-staging-store/themes?appLoadId=2478976e-94c4-4f7a-b817-eb25d18fd038
+                    - button [ref=f26e295]:
+                      - list [ref=f26e296]:
+                        - listitem [ref=f26e297]:
+                          - link "Agentic" [ref=f26e300] [cursor=pointer]:
+                            - /url: /store/mobiloud-staging-store/apps/agentic?appLoadId=77f88ce0-98b1-4da8-a2e5-64e58a0bbfa0
+                  - status [ref=f26e305]
+                - listitem [ref=f26e306]:
+                  - button "Apps" [ref=f26e308] [cursor=pointer]:
+                    - strong [ref=f26e310]:
+                      - generic: Apps
+                  - list [ref=f26e313]:
+                    - button [disabled] [ref=f26e314]:
+                      - list [ref=f26e315]:
+                        - listitem [ref=f26e316]:
+                          - link "Flow" [disabled] [ref=f26e319] [cursor=pointer]:
+                            - /url: /store/mobiloud-staging-store/apps/flow?appLoadId=6a58742a-3700-4ff2-8d6e-3fa8c6e8ab15
+                    - listitem
+                    - button [ref=f26e324]:
+                      - list [ref=f26e325]:
+                        - listitem [ref=f26e326]:
+                          - generic [ref=f26e328]:
+                            - link "Mobiloud Staging" [ref=f26e329] [cursor=pointer]:
+                              - /url: /store/mobiloud-staging-store/apps/mobiloud-staging?appLoadId=a228d8b4-37d4-431c-aa8e-a30c92845236
+                            - button "Pin to your navigation" [ref=f26e335] [cursor=pointer]: •
+                  - status [ref=f26e341]
+            - list [ref=f26e343]:
+              - listitem [ref=f26e344]:
+                - link "Settings" [ref=f26e347] [cursor=pointer]:
+                  - /url: /store/mobiloud-staging-store/settings
+      - main [ref=f26e354]:
+        - generic [ref=f26e359]:
+          - generic [ref=f26e361]:
+            - navigation "Breadcrumbs for Mobiloud Staging" [ref=f26e363]:
+              - generic [ref=f26e364]:
+                - generic [ref=f26e365] [cursor=pointer]
+                - heading "Mobiloud Staging" [level=1] [ref=f26e367]
+            - button "More actions" [ref=f26e371] [cursor=pointer]
+          - iframe [active] [ref=f26e2]:
+            - generic [ref=f27e3]:
+              - generic [ref=f27e4]:
+                - status:
+                  - paragraph [ref=f27e5]: Settings. This page is ready
+                - heading "Settings" [level=1] [ref=f27e10]
+              - generic [ref=f27e13]:
+                - list [ref=f27e17]:
+                  - listitem [ref=f27e18]:
+                    - link "Push Notifications" [ref=f27e19] [cursor=pointer]:
+                      - /url: /?section=push-notifications
+                  - listitem [ref=f27e24]:
+                    - link "Tags" [ref=f27e25] [cursor=pointer]:
+                      - /url: /?section=tags
+                  - listitem [ref=f27e31]:
+                    - link "Universal Links" [ref=f27e32] [cursor=pointer]:
+                      - /url: /?section=universal-links
+                  - listitem [ref=f27e37]:
+                    - link "Webhooks" [ref=f27e38] [cursor=pointer]:
+                      - /url: /?section=webhooks
+                  - listitem [ref=f27e45]:
+                    - link "App Exclusive Products" [ref=f27e46] [cursor=pointer]:
+                      - /url: /?section=app-exclusive-products
+                  - listitem [ref=f27e53]:
+                    - link "Code Injection" [ref=f27e54] [cursor=pointer]:
+                      - /url: /?section=code-injection
+                - generic [ref=f27e62]:
+                  - generic [ref=f27e65]:
+                    - switch "Enable code injection" [checked] [ref=f27e66] [cursor=pointer]
+                    - generic [ref=f27e68]:
+                      - heading "Enable code injection" [level=3] [ref=f27e69]
+                      - paragraph [ref=f27e70]: Runs your published snippets on your store. Turning it off pauses all of them immediately — no save needed.
+                      - generic [ref=f27e72]:
+                        - generic [ref=f27e73]: 2.4 KB of 122.1 KB used
+                        - generic [ref=f27e75]:
+                          - progressbar [ref=f27e76]
+                          - generic [ref=f27e77]: 1.96%
+                    - button "Open preview" [ref=f27e81] [cursor=pointer]
+                  - generic [ref=f27e83]:
+                    - heading "Code injection" [level=2] [ref=f27e84]
+                    - paragraph [ref=f27e85]: Custom CSS / JavaScript / HTML snippets you write.
+                    - generic [ref=f27e88]:
+                      - generic [ref=f27e91]:
+                        - button "Test hide header Success Live Info App only" [ref=f27e92] [cursor=pointer]:
+                          - generic [ref=f27e97]: Test hide header
+                          - generic [ref=f27e98]:
+                            - generic [ref=f27e99]: Success
+                            - generic [ref=f27e100]: Live
+                          - generic [ref=f27e101]:
+                            - generic [ref=f27e102]: Info
+                            - generic [ref=f27e103]: App only
+                        - generic [ref=f27e104]:
+                          - switch "Enable Test hide header" [checked] [ref=f27e105] [cursor=pointer]
+                          - button "More actions" [ref=f27e108] [cursor=pointer]
+                      - generic [ref=f27e115]:
+                        - separator [ref=f27e116]
+                        - generic [ref=f27e118]:
+                          - button "Draft badge test Off" [ref=f27e119] [cursor=pointer]:
+                            - generic [ref=f27e124]: Draft badge test
+                            - generic [ref=f27e125]: "Off"
+                          - generic [ref=f27e127]:
+                            - switch "Enable Draft badge test" [ref=f27e128] [cursor=pointer]
+                            - button "More actions" [ref=f27e131] [cursor=pointer]
+                      - generic [ref=f27e138]:
+                        - separator [ref=f27e139]
+                        - generic [ref=f27e141]:
+                          - button "HTML only test Attention Live · unpublished edits" [ref=f27e142] [cursor=pointer]:
+                            - generic [ref=f27e147]: HTML only test
+                            - generic [ref=f27e148]:
+                              - generic [ref=f27e149]: Attention
+                              - generic [ref=f27e150]: Live · unpublished edits
+                          - generic [ref=f27e151]:
+                            - switch "Enable HTML only test" [checked] [ref=f27e152] [cursor=pointer]
+                            - button "More actions" [ref=f27e155] [cursor=pointer]
+                      - generic [ref=f27e162]:
+                        - separator [ref=f27e163]
+                        - generic [ref=f27e165]:
+                          - button "QA CRUD test Info Draft URL pattern" [ref=f27e166] [cursor=pointer]:
+                            - generic [ref=f27e171]: QA CRUD test
+                            - generic [ref=f27e172]:
+                              - generic [ref=f27e173]: Info
+                              - generic [ref=f27e174]: Draft
+                            - generic [ref=f27e175]: URL pattern
+                          - generic [ref=f27e177]:
+                            - switch "Enable QA CRUD test" [checked] [ref=f27e178] [cursor=pointer]
+                            - button "More actions" [ref=f27e181] [cursor=pointer]
+                      - button "Add snippet" [ref=f27e189] [cursor=pointer]
+                  - generic [ref=f27e191]:
+                    - generic [ref=f27e192]:
+                      - heading "Templates" [level=2] [ref=f27e193]
+                      - generic [ref=f27e194]:
+                        - generic [ref=f27e195]: Info
+                        - generic [ref=f27e196]: Managed by MobiLoud
+                    - paragraph [ref=f27e197]: Ready-made snippets we maintain. When we release a new version you review the changes and choose when to apply them — nothing updates silently.
+                    - generic [ref=f27e200]:
+                      - generic [ref=f27e203]:
+                        - button "Apple Smart App Banner Success Live v1" [ref=f27e204] [cursor=pointer]:
+                          - generic [ref=f27e209]: Apple Smart App Banner
+                          - generic [ref=f27e210]:
+                            - generic [ref=f27e211]: Success
+                            - generic [ref=f27e212]: Live
+                          - generic [ref=f27e213]: v1
+                        - generic [ref=f27e215]:
+                          - switch "Enable Apple Smart App Banner" [checked] [ref=f27e216] [cursor=pointer]
+                          - button "More actions" [ref=f27e219] [cursor=pointer]
+                      - generic [ref=f27e226]:
+                        - separator [ref=f27e227]
+                        - generic [ref=f27e228]:
+                          - generic [ref=f27e229]:
+                            - button "Android smart banner Off v1" [expanded] [active] [ref=f27e230] [cursor=pointer]:
+                              - generic [ref=f27e235]: Android smart banner
+                              - generic [ref=f27e236]: "Off"
+                              - generic [ref=f27e238]: v1
+                            - generic [ref=f27e240]:
+                              - switch "Enable Android smart banner" [ref=f27e241] [cursor=pointer]
+                              - button "More actions" [ref=f27e244] [cursor=pointer]
+                          - generic [ref=f27e261]:
+                            - status [ref=f27e262]:
+                              - paragraph [ref=f27e275]: Up to date (v1). New versions appear here for you to review — nothing updates without your OK.
+                            - generic [ref=f27e276]:
+                              - generic [ref=f27e277]:
+                                - generic [ref=f27e279]:
+                                  - generic [ref=f27e280]: Name
+                                  - textbox "Name" [ref=f27e286]: Android smart banner
+                                - generic [ref=f27e288]:
+                                  - generic [ref=f27e289]: Notes
+                                  - textbox "Notes" [ref=f27e295]
+                              - generic [ref=f27e296]:
+                                - generic [ref=f27e298]:
+                                  - generic [ref=f27e299]: Applies to
+                                  - generic [ref=f27e302]:
+                                    - combobox "Applies to" [ref=f27e303]:
+                                      - option "All visitors" [selected]
+                                      - option "App users only (Canvas WebView)"
+                                    - generic [ref=f27e304]: All visitors
+                                - generic [ref=f27e313]:
+                                  - generic [ref=f27e314]: Pages
+                                  - generic [ref=f27e317]:
+                                    - combobox "Pages" [ref=f27e318]:
+                                      - option "All pages" [selected]
+                                      - option "Pages matching a regex (against the URL path)"
+                                    - generic [ref=f27e319]: All pages
+                              - generic [ref=f27e328]:
+                                - paragraph [ref=f27e329]: "Replace each __TOKEN__ in the code with your value:"
+                                - list [ref=f27e330]:
+                                  - listitem [ref=f27e331]:
+                                    - text: "__APP_INITIALS__ — App initials: 2 letters, shown if the icon fails to load"
+                                    - generic [ref=f27e332]: (required)
+                                  - listitem [ref=f27e333]:
+                                    - text: "__APP_ICON_URL__ — App icon URL: HTTPS URL to a square app icon"
+                                    - generic [ref=f27e334]: (required)
+                                  - listitem [ref=f27e335]:
+                                    - text: "__HEADING__ — Heading: e.g. \"Get our app\""
+                                    - generic [ref=f27e336]: (required)
+                                  - listitem [ref=f27e337]:
+                                    - text: "__DESCRIPTION__ — Description: e.g. \"Shop faster, get order updates\""
+                                    - generic [ref=f27e338]: (required)
+                                  - listitem [ref=f27e339]:
+                                    - text: "__BRAND_COLOR__ — Button color: Hex color for the Download button, e.g. #1a1a1a"
+                                    - generic [ref=f27e340]: (required)
+                                  - listitem [ref=f27e341]:
+                                    - text: "__PLAY_STORE_URL__ — Play Store URL: Full Google Play listing URL"
+                                    - generic [ref=f27e342]: (required)
+                              - generic [ref=f27e343]:
+                                - generic [ref=f27e344]: CSS
+                                - textbox "CSS" [ref=f27e350]
+                              - generic [ref=f27e351]:
+                                - generic [ref=f27e352]: JavaScript
+                                - textbox "JavaScript" [ref=f27e358]: "function addSmartBanner() { // Android browsers only. Never shows inside the app. if (deviceData.os !== 'android' || deviceData.isCanvas) return; new SmartBanner({ appName: '__APP_INITIALS__', // 2 letters, used if the icon fails to load iconUrl: '__APP_ICON_URL__', textHeading: '__HEADING__', // e.g. \"Get our app\" textDescription: '__DESCRIPTION__', // e.g. \"Shop faster, get order updates\" buttonText: 'Download', buttonColor: '__BRAND_COLOR__', linkAndroid: '__PLAY_STORE_URL__', position: 'top' }).init(); } window.addEventListener('load', addSmartBanner);"
+                              - generic [ref=f27e359]:
+                                - generic [ref=f27e360]: Head HTML
+                                - textbox "Head HTML" [ref=f27e366]: <script type="module" src="https://cdn.jsdelivr.net/npm/@mobiloud/ml-smart-banner@1/dist/ml-smart-banner.min.js"></script>
+                                - generic [ref=f27e367]: Raw <head> tags (meta, link, script, style, base, title, noscript). Server-rendered only when published with All visitors + All pages — the iOS Smart App Banner needs that (Safari ignores JS-inserted tags, so previews/targeted snippets will not trigger it).
+                            - separator [ref=f27e368]
+                            - generic [ref=f27e369]:
+                              - generic [ref=f27e370]: Fill in the highlighted values to publish.
+                              - generic [ref=f27e371]:
+                                - button "Publish" [disabled]
+                      - button "Add template" [ref=f27e253] [cursor=pointer]
+  - generic:
+    - generic:
+      - generic:
+        - generic:
+          - generic:
+            - generic: General shortcuts
+            - generic: Adding items to your store
+            - generic: Navigating your admin panel
+            - generic: Navigating settings
+    - generic [ref=f26e382]:
+      - separator "Resize sidebar" [ref=f26e383]
+      - complementary "Sidekick" [ref=f26e384]
